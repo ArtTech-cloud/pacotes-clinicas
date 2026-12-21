@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instituto Alvor · Medicina integrada em Goiânia (demonstração)</title>
+  <meta name="description" content="Demonstração de site de alto padrão para clínica médica: corpo clínico, check-up executivo, agendamento completo e portal do paciente.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icon.png">
+  <link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="demo">Demonstração do pacote Alto padrão. Clínica, profissionais e registros fictícios. <a href="../plataforma/">Abrir a plataforma</a> <a href="../../">Comparar pacotes</a></p>
+
+  <header class="top">
+    <a class="logo" href="#inicio" aria-label="Instituto Alvor, início">
+      <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 24a11 11 0 0 1 22 0M4 24h32M10 29.500h20M16 35h8"/><path class="sun" d="M14.500 24a5.500 5.500 0 0 1 11 0"/></svg>
+      Instituto Alvor
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="#especialidades">Especialidades</a>
+      <a href="#checkup">Check-up</a>
+      <a href="#equipe">Corpo clínico</a>
+      <a href="#portal">Portal do paciente</a>
+      <a class="btn btn-light" href="#agendar">Agendar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <canvas id="ceu" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <h1>A melhor medicina começa cedo.</h1>
+        <p>Cardiologia, dermatologia, nutrologia e nutrição em um só prontuário, com uma equipe que conversa entre si.</p>
+      </div>
+      <form class="quick" id="rapido">
+        <label>Especialidade <select name="specialty"></select></label>
+        <label>Como prefere <select name="mode"><option value="presencial">No instituto</option><option value="video">Por vídeo</option></select></label>
+        <button class="btn btn-sun">Ver horários</button>
+      </form>
+    </section>
+
+    <section class="specialties" id="especialidades">
+      <h2>Quatro especialidades, um só plano</h2>
+      <div class="spec" id="spec">
+        <div class="spec-tabs" role="tablist" aria-label="Especialidades"></div>
+        <article class="spec-panel" role="tabpanel" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section class="checkup" id="checkup">
+      <div class="checkup-head">
+        <h2>Check-up em uma manhã</h2>
+        <p>Você chega em jejum às 7h e sai às 11h30 com os resultados explicados. Uma pessoa da equipe acompanha você o tempo todo.</p>
+      </div>
+      <ol class="morning">
+        <li><time>7h</time><h3>Chegada e coleta</h3><p>Exames de sangue em sala reservada.</p></li>
+        <li><time>7h40</time><h3>Café da manhã</h3><p>Preparado conforme as suas restrições.</p></li>
+        <li><time>8h20</time><h3>Coração</h3><p>Ecocardiograma e teste ergométrico.</p></li>
+        <li><time>9h30</time><h3>Pele e composição corporal</h3><p>Exame dermatológico e bioimpedância.</p></li>
+        <li><time>10h40</time><h3>Conversa final</h3><p>Resultados, prioridades e plano para o ano.</p></li>
+      </ol>
+      <a class="btn btn-sun" href="#agendar" data-service="Check-up executivo">Reservar uma manhã</a>
+    </section>
+
+    <section class="team" id="equipe">
+      <h2>Corpo clínico</h2>
+      <div class="people" id="pessoas"></div>
+    </section>
+
+    <section class="portal" id="portal">
+      <div class="portal-text">
+        <h2>Sua saúde, no seu celular</h2>
+        <p>Confirme consultas, entre na teleconsulta, leia receitas e pedidos de exame. Tudo no portal, sem instalar nada.</p>
+        <p>Ao lado está o portal de verdade, funcionando com dados fictícios. Pode tocar.</p>
+        <a class="btn btn-dark" href="../plataforma/#/portal">Abrir o portal em tela cheia</a>
+      </div>
+      <div class="phone"><iframe title="Portal do paciente em demonstração" data-src="../plataforma/#/portal" loading="lazy"></iframe></div>
+    </section>
+
+    <section class="booking" id="agendar">
+      <h2>Agendar</h2>
+      <div class="wizard">
+        <ol class="steps" aria-label="Etapas"><li>Especialidade</li><li>Profissional</li><li>Data e horário</li><li>Seus dados</li></ol>
+        <form id="form" novalidate></form>
+      </div>
+    </section>
+
+    <section class="faq" id="duvidas">
+      <h2>Antes de vir</h2>
+      <div>
+        <details><summary>O instituto atende por convênio?</summary><p>O atendimento é particular. Você recebe nota fiscal e relatório para pedir reembolso ao seu plano.</p></details>
+        <details><summary>Como funciona a teleconsulta?</summary><p>O link fica no portal do paciente. No horário marcado, basta tocar em entrar. A indicação de atendimento por vídeo é avaliada pelo profissional.</p></details>
+        <details><summary>Posso levar exames de outros lugares?</summary><p>Sim. A recepção digitaliza e inclui no seu prontuário no mesmo dia.</p></details>
+        <details><summary>Quem vê os meus dados?</summary><p>Só a equipe que atende você. Cada acesso ao prontuário fica registrado, e você pode pedir esse registro.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><p class="foot-name">Instituto Alvor</p><p>Alameda Exemplo, 500<br>Goiânia, GO</p></div>
+    <div><h3>Horários</h3><p>Segunda a sexta, das 7h às 19h<br>Estacionamento com manobrista</p></div>
+    <div><h3>Contato</h3><p>(62) 90000-0001<br>contato@exemplo.com</p></div>
+    <p class="legal">Diretor técnico: Dr. Otávio Lacerda, CRM-GO 00001, RQE 00001. Em caso de emergência, ligue 192. As informações deste site não substituem uma consulta. Site de demonstração, com dados fictícios.</p>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

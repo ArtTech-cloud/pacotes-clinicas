@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica Lumen · Dermatologia em Goiânia (demonstração)</title>
+  <meta name="description" content="Demonstração de site para clínica médica: dermatologia clínica, cirúrgica e estética, com agendamento online.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="demo">Demonstração do pacote Intermediário. Clínica, profissional e registros fictícios. <a href="../plataforma/">Abrir a plataforma</a> <a href="../../">Comparar pacotes</a></p>
+
+  <header class="top">
+    <a class="logo" href="#inicio" aria-label="Clínica Lumen, início">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 5c9 0 15 6 15 14.500S29 35 20 35 5 28.500 5 20 11 5 20 5z"/><path d="M21 11c6 0 9 4 9 8.500S26 29 20.500 29 11 25.500 11 20.500 15 11 21 11z"/><path class="spot" d="M21.500 17c2.500 0 3.500 1.500 3.500 3.200S23.500 23.500 21 23.500 17 22.200 17 20.300 18.800 17 21.500 17z"/></svg>
+      Clínica Lumen
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="#atendimentos">Atendimentos</a>
+      <a href="#medica">A médica</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#onde">Onde fica</a>
+      <a class="btn" href="#agendar">Agendar consulta</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <canvas id="relevo" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <h1>Dermatologia com tempo para olhar de perto.</h1>
+        <p>Consultas de 40 minutos, exame da pele inteira e um plano explicado antes de você sair da sala.</p>
+        <div class="actions">
+          <a class="btn btn-big" href="#agendar">Agendar consulta</a>
+          <a class="more" href="#atendimentos">Ver atendimentos</a>
+        </div>
+        <p class="registry">Dra. Helena Sampaio, médica dermatologista<br>CRM-GO 00000 · RQE 00000</p>
+      </div>
+    </section>
+
+    <section class="services" id="atendimentos">
+      <div class="section-head">
+        <h2>O que atendemos</h2>
+        <div class="tabs" role="tablist" aria-label="Áreas de atendimento">
+          <button role="tab" aria-selected="true" data-area="clinica">Clínica</button>
+          <button role="tab" aria-selected="false" data-area="cirurgica">Cirúrgica</button>
+          <button role="tab" aria-selected="false" data-area="estetica">Estética</button>
+        </div>
+      </div>
+      <div class="service-list" id="lista" role="tabpanel" aria-live="polite"></div>
+    </section>
+
+    <section class="visit">
+      <h2>Como é a sua consulta</h2>
+      <ol>
+        <li><h3>Antes</h3><p>Você escolhe o horário aqui no site e recebe a confirmação pelo WhatsApp. Se usa cremes ou remédios, traga os nomes anotados.</p></li>
+        <li><h3>Na sala</h3><p>Conversa, exame da pele e, quando preciso, dermatoscopia. As lesões que merecem atenção são fotografadas para comparar depois.</p></li>
+        <li><h3>Depois</h3><p>Você sai com a receita e as orientações por escrito. O retorno já fica marcado, e a clínica lembra você.</p></li>
+      </ol>
+    </section>
+
+    <section class="doctor" id="medica">
+      <div>
+        <h2>Dra. Helena Sampaio</h2>
+        <p class="lead">“Boa parte do meu trabalho é tranquilizar. A outra parte é perceber cedo o que não pode esperar.”</p>
+      </div>
+      <dl>
+        <div><dt>Registro</dt><dd>CRM-GO 00000 · RQE 00000 (Dermatologia)</dd></div>
+        <div><dt>Atende</dt><dd>Adultos, adolescentes e crianças a partir de 2 anos</dd></div>
+        <div><dt>Foco</dt><dd>Prevenção do câncer de pele, acne, rosácea e queda de cabelo</dd></div>
+        <div><dt>Idiomas</dt><dd>Português e inglês</dd></div>
+      </dl>
+    </section>
+
+    <section class="booking" id="agendar">
+      <div class="booking-text">
+        <h2>Escolha o seu horário</h2>
+        <p>O pedido vai direto para a agenda da clínica. A confirmação chega pelo WhatsApp em horário comercial.</p>
+        <p class="urgent">Em caso de emergência, procure um pronto-socorro ou ligue 192.</p>
+      </div>
+      <form id="form" novalidate>
+        <label>Atendimento
+          <select name="service"></select>
+        </label>
+        <fieldset><legend>Dia</legend><div class="days" id="dias"></div></fieldset>
+        <fieldset><legend>Horário</legend><div class="times" id="horas"></div></fieldset>
+        <div class="two">
+          <label>Nome completo <input name="name" autocomplete="name" required></label>
+          <label>WhatsApp <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(62) 90000-0000" required></label>
+        </div>
+        <label>Algo que a clínica deva saber? <span>Opcional</span> <textarea name="notes" rows="2"></textarea></label>
+        <label class="consent"><input type="checkbox" name="consent"> <span>Autorizo o uso destes dados para o agendamento.</span></label>
+        <p class="error" role="alert"></p>
+        <button class="btn btn-big" type="submit">Pedir horário</button>
+      </form>
+      <div class="done" id="feito" hidden tabindex="-1">
+        <h3>Pedido enviado</h3>
+        <p id="resumo"></p>
+        <p>Nesta demonstração, o pedido fica só no seu navegador e aparece na plataforma da clínica.</p>
+        <a class="btn btn-big" href="../plataforma/#/solicitacoes">Ver o pedido na plataforma</a>
+        <button type="button" class="more" id="outro">Fazer outro pedido</button>
+      </div>
+    </section>
+
+    <section class="faq" id="duvidas">
+      <h2>Dúvidas comuns</h2>
+      <div>
+        <details><summary>A clínica atende por convênio?</summary><p>O atendimento é particular. Emitimos nota fiscal e relatório para você pedir reembolso ao seu plano.</p></details>
+        <details><summary>Preciso ir sem maquiagem?</summary><p>De preferência, sim. Se vier do trabalho, temos o que você precisa para remover antes do exame.</p></details>
+        <details><summary>Quando devo mostrar uma pinta?</summary><p>Quando ela muda de cor, tamanho ou formato, coça, sangra ou parece diferente das outras. Na dúvida, marque uma avaliação.</p></details>
+        <details><summary>O retorno é cobrado?</summary><p>O retorno da mesma queixa em até 30 dias está incluído na consulta.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer id="onde">
+    <div><h2>Onde fica</h2><p>Rua Exemplo, 100, sala 12<br>Goiânia, GO</p></div>
+    <div><h3>Horários</h3><p>Segunda a sexta, das 8h às 18h</p></div>
+    <div><h3>Contato</h3><p>(62) 90000-0000<br>contato@exemplo.com</p></div>
+    <p class="legal">Responsável técnica: Dra. Helena Sampaio, CRM-GO 00000, RQE 00000. As informações deste site não substituem uma consulta. Site de demonstração, com dados fictícios.</p>
+  </footer>
+  <a class="btn mobile-cta" href="#agendar">Agendar consulta</a>
+  <script src="main.js"></script>
+</body>
+</html>
