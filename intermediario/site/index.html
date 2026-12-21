@@ -3,22 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clínica Lumen · Dermatologia em Goiânia (demonstração)</title>
-  <meta name="description" content="Demonstração de site para clínica médica: dermatologia clínica, cirúrgica e estética, com agendamento online.">
+  <title>Clínica Lumen · Dermatologia em Goiânia</title>
+  <meta name="description" content="Dermatologia clínica, cirúrgica e estética em Goiânia, com consultas de 40 minutos e agendamento online.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8f7f4">
+  <link rel="canonical" href="https://arttech-cloud.github.io/pacotes-clinicas/intermediario/site/">
+  <meta property="og:title" content="Clínica Lumen · Dermatologia em Goiânia"><meta property="og:description" content="Dermatologia clínica, cirúrgica e estética em Goiânia, com consultas de 40 minutos e agendamento online."><meta property="og:image" content="https://arttech-cloud.github.io/pacotes-clinicas/intermediario/site/img/hero.jpg">
   <link rel="icon" href="icon.png">
+  <link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="img/hero.jpg" as="image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MedicalClinic", "@id": "https://arttech-cloud.github.io/pacotes-clinicas/intermediario/site/#clinica", "name": "Clínica Lumen", "url": "https://arttech-cloud.github.io/pacotes-clinicas/intermediario/site/", "image": "https://arttech-cloud.github.io/pacotes-clinicas/intermediario/site/img/ambiente.jpg", "medicalSpecialty": "Dermatology", "telephone": "+55 62 90000-0000", "address": {"@type": "PostalAddress", "streetAddress": "Rua Exemplo, 100, sala 12", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR"}, "openingHours": "Mo-Fr 08:00-18:00"}, {"@type": "Physician", "@id": "https://arttech-cloud.github.io/pacotes-clinicas/intermediario/site/#medica", "name": "Dra. Helena Sampaio", "image": "https://arttech-cloud.github.io/pacotes-clinicas/intermediario/site/img/helena.jpg", "medicalSpecialty": "Dermatology", "identifier": "CRM-GO 00000, RQE 00000", "parentOrganization": {"@id": "https://arttech-cloud.github.io/pacotes-clinicas/intermediario/site/#clinica"}, "address": {"@type": "PostalAddress", "streetAddress": "Rua Exemplo, 100, sala 12", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A clínica atende por convênio?", "acceptedAnswer": {"@type": "Answer", "text": "O atendimento é particular. Emitimos nota fiscal e relatório para você pedir reembolso ao seu plano."}}, {"@type": "Question", "name": "Preciso ir sem maquiagem?", "acceptedAnswer": {"@type": "Answer", "text": "De preferência, sim. Se vier do trabalho, temos o que você precisa para remover antes do exame."}}, {"@type": "Question", "name": "Quando devo mostrar uma pinta?", "acceptedAnswer": {"@type": "Answer", "text": "Quando ela muda de cor, tamanho ou formato, coça, sangra ou parece diferente das outras. Na dúvida, marque uma avaliação."}}, {"@type": "Question", "name": "O retorno é cobrado?", "acceptedAnswer": {"@type": "Answer", "text": "O retorno da mesma queixa em até 30 dias está incluído na consulta."}}]}]}</script>
 </head>
 <body>
-  <p class="demo">Demonstração do pacote Intermediário. Clínica, profissional e registros fictícios. <a href="../plataforma/">Abrir a plataforma</a> <a href="../../">Comparar pacotes</a></p>
-
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <p class="demo">Demonstração do pacote Intermediário, com dados fictícios. <a href="../plataforma/">Abrir a plataforma</a> <a href="../../">Comparar pacotes</a></p>
   <header class="top">
-    <a class="logo" href="#inicio" aria-label="Clínica Lumen, início">
-      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 5c9 0 15 6 15 14.500S29 35 20 35 5 28.500 5 20 11 5 20 5z"/><path d="M21 11c6 0 9 4 9 8.500S26 29 20.500 29 11 25.500 11 20.500 15 11 21 11z"/><path class="spot" d="M21.500 17c2.500 0 3.500 1.500 3.500 3.200S23.500 23.500 21 23.500 17 22.200 17 20.300 18.800 17 21.500 17z"/></svg>
-      Clínica Lumen
-    </a>
-    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav">
+    <a class="logo" href="#inicio" aria-label="Clínica Lumen, início"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 5c9 0 15 6 15 14.500S29 35 20 35 5 28.500 5 20 11 5 20 5z"/><path d="M21 11c6 0 9 4 9 8.500S26 29 20.500 29 11 25.500 11 20.500 15 11 21 11z"/><path class="spot" d="M21.500 17c2.500 0 3.500 1.500 3.500 3.200S23.500 23.500 21 23.500 17 22.200 17 20.300 18.800 17 21.500 17z"/></svg><span>Clínica Lumen</span></a>
+    <button class="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+    <div class="veil" aria-hidden="true"></div>
+    <nav id="nav" aria-label="Principal">
       <a href="#atendimentos">Atendimentos</a>
       <a href="#medica">A médica</a>
       <a href="#duvidas">Dúvidas</a>
@@ -27,92 +31,101 @@
     </nav>
   </header>
 
-  <main>
+  <main id="conteudo">
     <section class="hero" id="inicio">
-      <canvas id="relevo" aria-hidden="true"></canvas>
       <div class="hero-text">
-        <h1>Dermatologia com tempo para olhar de perto.</h1>
-        <p>Consultas de 40 minutos, exame da pele inteira e um plano explicado antes de você sair da sala.</p>
-        <div class="actions">
-          <a class="btn btn-big" href="#agendar">Agendar consulta</a>
-          <a class="more" href="#atendimentos">Ver atendimentos</a>
-        </div>
-        <p class="registry">Dra. Helena Sampaio, médica dermatologista<br>CRM-GO 00000 · RQE 00000</p>
+        <p class="eyebrow">Dermatologia em Goiânia</p>
+        <h1>Dermatologia com tempo para <em>olhar de perto.</em></h1>
+        <p class="lead">Consultas de 40 minutos, exame da pele inteira e um plano explicado antes de você sair da sala.</p>
+        <div class="actions"><a class="btn btn-big" href="#agendar">Agendar consulta</a><a class="more" href="#atendimentos">Ver atendimentos</a></div>
+        <p class="free" data-free></p>
+      </div>
+      <div class="hero-photo">
+        <img src="img/hero.jpg" width="900" height="1000" alt="Dermatologista examina o braço de uma paciente com um dermatoscópio" fetchpriority="high">
+        <div class="credential"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 5c9 0 15 6 15 14.500S29 35 20 35 5 28.500 5 20 11 5 20 5z"/><path d="M21 11c6 0 9 4 9 8.500S26 29 20.500 29 11 25.500 11 20.500 15 11 21 11z"/><path class="spot" d="M21.500 17c2.500 0 3.500 1.500 3.500 3.200S23.500 23.500 21 23.500 17 22.200 17 20.300 18.800 17 21.500 17z"/></svg><p><strong>Dra. Helena Sampaio</strong>Médica dermatologista<br>CRM-GO 00000 · RQE 00000</p></div>
       </div>
     </section>
 
+    <ul class="proof" aria-label="Como a clínica trabalha">
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg><p><strong>40 minutos</strong>é o tempo reservado para cada consulta</p></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-3.900A8.300 8.300 0 1 1 8.300 19z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500"/></svg><p><strong>Confirmação automática</strong>pelo WhatsApp, com lembrete na véspera</p></li>
+      <li class="slot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.900-5.200 2.900 1-5.900L3.500 9.700l5.900-.8z"/></svg><p><strong>Avaliações do Google</strong>Aqui entram a nota e os comentários reais da clínica</p></li>
+    </ul>
+
     <section class="services" id="atendimentos">
-      <div class="section-head">
-        <h2>O que atendemos</h2>
-        <div class="tabs" role="tablist" aria-label="Áreas de atendimento">
-          <button role="tab" aria-selected="true" data-area="clinica">Clínica</button>
-          <button role="tab" aria-selected="false" data-area="cirurgica">Cirúrgica</button>
-          <button role="tab" aria-selected="false" data-area="estetica">Estética</button>
-        </div>
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Atendimentos</p><h2>O que cuidamos aqui</h2></div>
+        <div class="tabs" role="tablist" aria-label="Áreas de atendimento"><button role="tab" id="tab-clinica" aria-controls="p-clinica" aria-selected="true" tabindex="0" data-area="clinica">Clínica</button><button role="tab" id="tab-cirurgica" aria-controls="p-cirurgica" aria-selected="false" tabindex="-1" data-area="cirurgica">Cirúrgica</button><button role="tab" id="tab-estetica" aria-controls="p-estetica" aria-selected="false" tabindex="-1" data-area="estetica">Estética</button></div>
       </div>
-      <div class="service-list" id="lista" role="tabpanel" aria-live="polite"></div>
+      <div class="service-list" role="tabpanel" id="p-clinica" aria-labelledby="tab-clinica"><article class="service"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.500 16.500 4 4M8 11c1-2 5-2 6 0"/></svg><h3>Consulta dermatológica</h3><p>Pele, cabelo e unhas avaliados na mesma consulta, com diagnóstico e plano de cuidado.</p><span class="time"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>40 min</span><button class="pick-service" type="button" data-service="Consulta dermatológica">Agendar este atendimento <b aria-hidden="true">→</b></button></article><article class="service"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="2.500"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3"/></svg><h3>Mapeamento de pintas</h3><p>Dermatoscopia e registro fotográfico para acompanhar mudanças ao longo do tempo.</p><span class="time"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>50 min</span><a class="more" href="dermatoscopia-digital-goiania/">Ver página completa do procedimento</a><button class="pick-service" type="button" data-service="Mapeamento de pintas">Agendar este atendimento <b aria-hidden="true">→</b></button></article><article class="service"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 4.700 6 7.700 6 10.800A6 6 0 0 1 6 13.800C6 10.700 8 7.700 12 3z"/><path d="M9.500 14.500a2.600 2.600 0 0 0 2.500 2.300"/></svg><h3>Acne e rosácea</h3><p>Controle da inflamação e prevenção de marcas, com ajustes a cada retorno.</p><span class="time"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>40 min</span><button class="pick-service" type="button" data-service="Acne e rosácea">Agendar este atendimento <b aria-hidden="true">→</b></button></article><article class="service"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21c0-7 1-14 3-18M10.500 21c0-7 .5-13 2-17M16 21c0-6 .8-11 3-15M3 21h18"/></svg><h3>Queda de cabelo</h3><p>Investigação da causa, exames quando preciso e acompanhamento da resposta.</p><span class="time"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>40 min</span><button class="pick-service" type="button" data-service="Queda de cabelo">Agendar este atendimento <b aria-hidden="true">→</b></button></article></div><div class="service-list" role="tabpanel" id="p-cirurgica" aria-labelledby="tab-cirurgica" hidden><article class="service"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9.500A1.700 1.700 0 0 0 6.500 21h11a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 15h9"/></svg><h3>Biópsia de pele</h3><p>Retirada de um pequeno fragmento para análise, com anestesia local.</p><span class="time"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>30 min</span><button class="pick-service" type="button" data-service="Biópsia de pele">Agendar este atendimento <b aria-hidden="true">→</b></button></article><article class="service"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c4-1 6-3 8-6l6.500-9.500 1.500 1L14 15M4 20h16"/></svg><h3>Retirada de lesões</h3><p>Remoção de cistos, pintas e outras lesões, com orientação sobre a cicatriz.</p><span class="time"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>60 min</span><button class="pick-service" type="button" data-service="Retirada de lesões">Agendar este atendimento <b aria-hidden="true">→</b></button></article><article class="service"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/></svg><h3>Crioterapia</h3><p>Tratamento com frio para verrugas e algumas lesões causadas pelo sol.</p><span class="time"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>20 min</span><button class="pick-service" type="button" data-service="Crioterapia">Agendar este atendimento <b aria-hidden="true">→</b></button></article></div><div class="service-list" role="tabpanel" id="p-estetica" aria-labelledby="tab-estetica" hidden><article class="service"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0"/></svg><h3>Toxina botulínica</h3><p>Suaviza linhas de expressão. A indicação é definida em consulta.</p><span class="time"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>40 min</span><button class="pick-service" type="button" data-service="Toxina botulínica">Agendar este atendimento <b aria-hidden="true">→</b></button></article><article class="service"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 9 4.500-9 4.500-9-4.500zM3 13l9 4.500 9-4.500"/></svg><h3>Peeling químico</h3><p>Renovação da pele para manchas, textura e marcas de acne.</p><span class="time"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>40 min</span><button class="pick-service" type="button" data-service="Peeling químico">Agendar este atendimento <b aria-hidden="true">→</b></button></article><article class="service"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg><h3>Tratamento de manchas</h3><p>Cuidados em casa e em consultório, conforme o tipo de mancha.</p><span class="time"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>40 min</span><button class="pick-service" type="button" data-service="Tratamento de manchas">Agendar este atendimento <b aria-hidden="true">→</b></button></article></div>
     </section>
 
     <section class="visit">
-      <h2>Como é a sua consulta</h2>
+      <div class="reveal"><p class="eyebrow">Sua consulta</p><h2>Você sabe o que esperar</h2></div>
       <ol>
-        <li><h3>Antes</h3><p>Você escolhe o horário aqui no site e recebe a confirmação pelo WhatsApp. Se usa cremes ou remédios, traga os nomes anotados.</p></li>
-        <li><h3>Na sala</h3><p>Conversa, exame da pele e, quando preciso, dermatoscopia. As lesões que merecem atenção são fotografadas para comparar depois.</p></li>
-        <li><h3>Depois</h3><p>Você sai com a receita e as orientações por escrito. O retorno já fica marcado, e a clínica lembra você.</p></li>
+        <li class="reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg><h3>Antes</h3><p>Você escolhe o horário aqui no site e recebe a confirmação pelo WhatsApp. Se usa cremes ou remédios, traga os nomes anotados.</p></li>
+        <li class="reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.500 16.500 4 4M8 11c1-2 5-2 6 0"/></svg><h3>Na sala</h3><p>Conversa, exame da pele e, quando preciso, dermatoscopia. As lesões que merecem atenção são fotografadas para comparar depois.</p></li>
+        <li class="reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><h3>Depois</h3><p>Você sai com a receita e as orientações por escrito. O retorno já fica marcado, e a clínica lembra você.</p></li>
       </ol>
     </section>
 
     <section class="doctor" id="medica">
-      <div>
+      <div class="portrait reveal"><img src="img/helena.jpg" width="800" height="1000" loading="lazy" alt="Retrato da Dra. Helena Sampaio"></div>
+      <div class="doctor-text reveal">
+        <p class="eyebrow">A médica</p>
         <h2>Dra. Helena Sampaio</h2>
-        <p class="lead">“Boa parte do meu trabalho é tranquilizar. A outra parte é perceber cedo o que não pode esperar.”</p>
+        <blockquote>Boa parte do meu trabalho é tranquilizar. A outra parte é perceber cedo o que não pode esperar.</blockquote>
+        <ul class="badges" aria-label="Formação e registros"><li>Residência em Dermatologia</li><li>Título de especialista SBD</li><li>RQE 00000</li></ul>
+        <div class="facts"><p><strong>Atende</strong>Adultos, adolescentes e crianças a partir de 2 anos</p><p><strong>Foco</strong>Prevenção do câncer de pele, acne, rosácea e queda de cabelo</p></div>
+        <p class="sample">Formação e registros de exemplo.</p>
       </div>
-      <dl>
-        <div><dt>Registro</dt><dd>CRM-GO 00000 · RQE 00000 (Dermatologia)</dd></div>
-        <div><dt>Atende</dt><dd>Adultos, adolescentes e crianças a partir de 2 anos</dd></div>
-        <div><dt>Foco</dt><dd>Prevenção do câncer de pele, acne, rosácea e queda de cabelo</dd></div>
-        <div><dt>Idiomas</dt><dd>Português e inglês</dd></div>
-      </dl>
     </section>
+
+    <figure class="room reveal"><img src="img/ambiente.jpg" width="1376" height="620" loading="lazy" alt="Sala de espera da clínica, com sofá verde e luz natural"><figcaption>A sala de espera recebe poucas pessoas por vez.</figcaption></figure>
 
     <section class="booking" id="agendar">
       <div class="booking-text">
+        <p class="eyebrow">Agendamento</p>
         <h2>Escolha o seu horário</h2>
-        <p>O pedido vai direto para a agenda da clínica. A confirmação chega pelo WhatsApp em horário comercial.</p>
+        <p>Leva menos de um minuto. O pedido vai direto para a agenda da clínica.</p>
+        <p class="free" data-free></p>
         <p class="urgent">Em caso de emergência, procure um pronto-socorro ou ligue 192.</p>
       </div>
       <form id="form" novalidate>
-        <label>Atendimento
-          <select name="service"></select>
-        </label>
-        <fieldset><legend>Dia</legend><div class="days" id="dias"></div></fieldset>
-        <fieldset><legend>Horário</legend><div class="times" id="horas"></div></fieldset>
-        <div class="two">
-          <label>Nome completo <input name="name" autocomplete="name" required></label>
-          <label>WhatsApp <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(62) 90000-0000" required></label>
+        <div class="progress"><p aria-live="polite">Etapa <b>1</b> de 2 · <span>Atendimento e horário</span></p><i><b></b></i></div>
+        <div data-step="1">
+          <label>Atendimento <select name="service"><optgroup label="Clínica"><option>Consulta dermatológica</option><option>Mapeamento de pintas</option><option>Acne e rosácea</option><option>Queda de cabelo</option></optgroup><optgroup label="Cirúrgica"><option>Biópsia de pele</option><option>Retirada de lesões</option><option>Crioterapia</option></optgroup><optgroup label="Estética"><option>Toxina botulínica</option><option>Peeling químico</option><option>Tratamento de manchas</option></optgroup></select></label>
+          <fieldset><legend>Dia</legend><div class="days" id="dias"></div></fieldset>
+          <fieldset><legend>Horário</legend><div class="times" id="horas"></div></fieldset>
+          <p class="error" role="alert"></p>
+          <button class="btn btn-big" type="button" id="continuar">Continuar</button>
         </div>
-        <label>Algo que a clínica deva saber? <span>Opcional</span> <textarea name="notes" rows="2"></textarea></label>
-        <label class="consent"><input type="checkbox" name="consent"> <span>Autorizo o uso destes dados para o agendamento.</span></label>
-        <p class="error" role="alert"></p>
-        <button class="btn btn-big" type="submit">Pedir horário</button>
+        <div data-step="2" hidden>
+          <p class="summary"><span></span><button type="button" class="more" id="voltar">Alterar</button></p>
+          <label>Nome completo <input name="name" autocomplete="name"></label>
+          <label>WhatsApp <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(62) 90000-0000"></label>
+          <details class="note"><summary>Deixar uma observação<i aria-hidden="true"></i></summary><textarea name="notes" rows="3" aria-label="Observação"></textarea></details>
+          <label class="consent"><input type="checkbox" name="consent"> <span>Autorizo o uso destes dados para o agendamento.</span></label>
+          <p class="error" role="alert"></p>
+          <button class="btn btn-big" type="submit">Pedir horário</button>
+        </div>
       </form>
       <div class="done" id="feito" hidden tabindex="-1">
         <h3>Pedido enviado</h3>
-        <p id="resumo"></p>
-        <p>Nesta demonstração, o pedido fica só no seu navegador e aparece na plataforma da clínica.</p>
+        <p>A confirmação chega assim no WhatsApp:</p>
+        <p class="bubble" id="resumo"></p>
+        <p class="sample">Mensagem simulada. Nesta demonstração, nada é enviado: o pedido fica no seu navegador e aparece na plataforma da clínica.</p>
         <a class="btn btn-big" href="../plataforma/#/solicitacoes">Ver o pedido na plataforma</a>
         <button type="button" class="more" id="outro">Fazer outro pedido</button>
       </div>
     </section>
 
     <section class="faq" id="duvidas">
-      <h2>Dúvidas comuns</h2>
-      <div>
-        <details><summary>A clínica atende por convênio?</summary><p>O atendimento é particular. Emitimos nota fiscal e relatório para você pedir reembolso ao seu plano.</p></details>
-        <details><summary>Preciso ir sem maquiagem?</summary><p>De preferência, sim. Se vier do trabalho, temos o que você precisa para remover antes do exame.</p></details>
-        <details><summary>Quando devo mostrar uma pinta?</summary><p>Quando ela muda de cor, tamanho ou formato, coça, sangra ou parece diferente das outras. Na dúvida, marque uma avaliação.</p></details>
-        <details><summary>O retorno é cobrado?</summary><p>O retorno da mesma queixa em até 30 dias está incluído na consulta.</p></details>
-      </div>
+      <div><p class="eyebrow">Dúvidas</p><h2>Perguntas comuns</h2></div>
+      <div><details name="faq"><summary>A clínica atende por convênio?<i aria-hidden="true"></i></summary><p>O atendimento é particular. Emitimos nota fiscal e relatório para você pedir reembolso ao seu plano.</p></details>
+<details name="faq"><summary>Preciso ir sem maquiagem?<i aria-hidden="true"></i></summary><p>De preferência, sim. Se vier do trabalho, temos o que você precisa para remover antes do exame.</p></details>
+<details name="faq"><summary>Quando devo mostrar uma pinta?<i aria-hidden="true"></i></summary><p>Quando ela muda de cor, tamanho ou formato, coça, sangra ou parece diferente das outras. Na dúvida, marque uma avaliação.</p></details>
+<details name="faq"><summary>O retorno é cobrado?<i aria-hidden="true"></i></summary><p>O retorno da mesma queixa em até 30 dias está incluído na consulta.</p></details></div>
     </section>
   </main>
 
@@ -120,9 +133,9 @@
     <div><h2>Onde fica</h2><p>Rua Exemplo, 100, sala 12<br>Goiânia, GO</p></div>
     <div><h3>Horários</h3><p>Segunda a sexta, das 8h às 18h</p></div>
     <div><h3>Contato</h3><p>(62) 90000-0000<br>contato@exemplo.com</p></div>
-    <p class="legal">Responsável técnica: Dra. Helena Sampaio, CRM-GO 00000, RQE 00000. As informações deste site não substituem uma consulta. Site de demonstração, com dados fictícios.</p>
+    <p class="legal">Responsável técnica: Dra. Helena Sampaio, CRM-GO 00000, RQE 00000. As informações deste site não substituem uma consulta. Site de demonstração: dados fictícios e fotos ilustrativas geradas por inteligência artificial.</p>
   </footer>
-  <a class="btn mobile-cta" href="#agendar">Agendar consulta</a>
+  <a class="btn mobile-cta off" href="#agendar">Agendar consulta</a>
   <script src="main.js"></script>
 </body>
 </html>

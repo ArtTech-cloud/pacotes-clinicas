@@ -4,10 +4,14 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const TEAM = [
-    { id: 'otavio', name: 'Dr. Otávio Lacerda', initials: 'OL', specialty: 'Cardiologia', registry: 'CRM-GO 00001 · RQE 00001', hour: 0.1 },
-    { id: 'marina', name: 'Dra. Marina Quintela', initials: 'MQ', specialty: 'Dermatologia', registry: 'CRM-GO 00002 · RQE 00002', hour: 0.4 },
-    { id: 'caio', name: 'Dr. Caio Bittencourt', initials: 'CB', specialty: 'Nutrologia', registry: 'CRM-GO 00003 · RQE 00003', hour: 0.7 },
-    { id: 'livia', name: 'Lívia Andrade', initials: 'LA', specialty: 'Nutrição', registry: 'CRN 00000', hour: 1 },
+    { id: 'otavio', name: 'Dr. Otávio Lacerda', initials: 'OL', specialty: 'Cardiologia', registry: 'CRM-GO 00001 · RQE 00001', short: 'Dr. Otávio', photo: '',
+      bio: 'Acompanha adultos com pressão alta, arritmia e histórico familiar de doença do coração.', cv: ["Residência em Cardiologia", "Título de especialista pela SBC", "Coordena o check-up do instituto"] },
+    { id: 'marina', name: 'Dra. Marina Quintela', initials: 'MQ', specialty: 'Dermatologia', registry: 'CRM-GO 00002 · RQE 00002', short: 'Dra. Marina', photo: '',
+      bio: 'Cuida da prevenção do câncer de pele e do acompanhamento de pintas com imagem digital.', cv: ["Residência em Dermatologia", "Título de especialista pela SBD", "Aperfeiçoamento em dermatoscopia"] },
+    { id: 'caio', name: 'Dr. Caio Bittencourt', initials: 'CB', specialty: 'Nutrologia', registry: 'CRM-GO 00003 · RQE 00003', short: 'Dr. Caio', photo: '',
+      bio: 'Investiga carências nutricionais, obesidade e alterações do metabolismo.', cv: ["Residência em Nutrologia", "Título de especialista pela ABRAN", "Atende em conjunto com a nutrição"] },
+    { id: 'livia', name: 'Lívia Andrade', initials: 'LA', specialty: 'Nutrição', registry: 'CRN 00000', short: 'Lívia', photo: '',
+      bio: 'Monta planos alimentares possíveis, ajustados à rotina e aos exames de cada pessoa.', cv: ["Graduação em Nutrição", "Pós-graduação em nutrição clínica", "Atende no instituto e por vídeo"] },
   ];
   const SPECS = {
     Cardiologia: ['Prevenção para quem nunca teve sintomas e acompanhamento próximo para quem já trata o coração.', ['Consulta cardiológica', 'Ecocardiograma', 'Teste ergométrico', 'Check-up executivo']],
@@ -19,66 +23,42 @@
 
   /* Menu e cabeçalho */
   const top = $('.top'), nav = $('#nav'), menu = $('.menu');
-  const setMenu = (open) => { nav.classList.toggle('open', open); top.classList.toggle('opened', open); menu.setAttribute('aria-expanded', open); };
+  const setMenu = (open) => { nav.classList.toggle('open', open); top.classList.toggle('opened', open); menu.setAttribute('aria-expanded', open); menu.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); };
   menu.onclick = () => setMenu(!nav.classList.contains('open'));
   nav.onclick = () => setMenu(false);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
   const onScroll = () => top.classList.toggle('solid', scrollY > 90);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* Céu do amanhecer: 0 = noite, 1 = dia claro */
-  const STOPS = [
-    ['#071a24', '#0f3445', '#274d5f', '#4a4f66'],
-    ['#0d3040', '#1f566a', '#7f5f74', '#e08f69'],
-    ['#256a80', '#5b98a6', '#d9a591', '#f6c29b'],
-  ];
-  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const mix = (a, b, t) => `rgb(${rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t)).join()})`;
-  const sky = (ctx, w, h, t, horizon, cx, scale) => {
-    const part = t < 0.5 ? 0 : 1, k = Math.min(1, (t - part * 0.5) * 2);
-    const colors = STOPS[part].map((c, i) => mix(c, STOPS[part + 1][i], k));
-    const g = ctx.createLinearGradient(0, 0, 0, horizon);
-    colors.forEach((c, i) => g.addColorStop([0, 0.42, 0.78, 1][i], c));
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, horizon);
-    const r = scale, y = horizon + r * 0.9 - t * r * 1.05;
-    const halo = ctx.createRadialGradient(cx, y, r * 0.4, cx, y, r * 4.2);
-    halo.addColorStop(0, `rgba(255,214,170,${0.25 + t * 0.4})`); halo.addColorStop(1, 'rgba(255,190,140,0)');
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, horizon); ctx.clip();
-    ctx.fillStyle = halo; ctx.fillRect(0, 0, w, horizon);
-    ctx.fillStyle = mix('#f09a6c', '#fff0d6', t); ctx.beginPath(); ctx.arc(cx, y, r, 0, 7); ctx.fill();
-    ctx.restore();
-    const water = ctx.createLinearGradient(0, horizon, 0, h);
-    water.addColorStop(0, mix('#3b4659', '#c98a72', t)); water.addColorStop(0.35, mix('#12394a', '#3b6f80', t)); water.addColorStop(1, mix('#071a24', '#134656', t));
-    ctx.fillStyle = water; ctx.fillRect(0, horizon, w, h - horizon);
-    for (let i = 0; i < 9; i += 1) {
-      const ly = horizon + ((i + 0.6) / 9) ** 1.5 * (h - horizon), half = r * (1.25 - i * 0.1);
-      ctx.fillStyle = `rgba(255,222,185,${(0.5 - i * 0.05) * (0.3 + t * 0.7)})`;
-      ctx.fillRect(cx - half, ly, half * 2, Math.max(1.5, h * 0.0035));
-    }
-  };
-  const fit = (canvas) => {
-    const ratio = Math.min(2, devicePixelRatio), w = canvas.clientWidth, h = canvas.clientHeight;
-    canvas.width = w * ratio; canvas.height = h * ratio;
-    const ctx = canvas.getContext('2d'); ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    return [ctx, w, h];
-  };
-  const hero = $('#ceu');
-  let paint = fit(hero), intro = calm ? 1 : 0, queued = false;
-  const drawHero = () => {
-    queued = false;
-    const [ctx, w, h] = paint;
-    const small = w < 960;
-    const t = Math.min(1, 0.12 + intro * 0.36 + (scrollY / h) * 0.75);
-    sky(ctx, w, h, t, h * (small ? 0.62 : 0.72), w * (small ? 0.78 : 0.74), small ? w * 0.2 : Math.min(w * 0.13, h * 0.26));
-  };
-  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(drawHero); } };
-  addEventListener('scroll', () => { if (scrollY < hero.clientHeight) ask(); }, { passive: true });
-  new ResizeObserver(() => { paint = fit(hero); drawHero(); }).observe(hero);
-  if (!calm) {
-    const start = performance.now();
-    const rise = (now) => { const p = Math.min(1, (now - start) / 2600); intro = 1 - (1 - p) ** 3; drawHero(); if (p < 1) requestAnimationFrame(rise); };
-    requestAnimationFrame(rise);
-  }
+  /* Etapas do check-up */
+  const morning = [...document.querySelectorAll('.morning button')];
+  morning.forEach((b) => (b.onclick = () => {
+    morning.forEach((x) => x.setAttribute('aria-pressed', x === b));
+    $('.morning-detail').textContent = b.dataset.detail;
+  }));
+
+  /* Dúvidas: uma aberta por vez, também em navegadores sem <details name> */
+  const faq = [...document.querySelectorAll('details[name=faq]')];
+  faq.forEach((d) => d.addEventListener('toggle', () => d.open && faq.forEach((o) => o !== d && (o.open = false))));
+
+  /* Botão fixo do celular: some onde já existe um botão de agendar */
+  const near = new Set();
+  const watch = new IntersectionObserver((list) => {
+    list.forEach((e) => (e.isIntersecting ? near.add(e.target) : near.delete(e.target)));
+    $('.mobile-cta').classList.toggle('off', near.size > 0);
+  });
+  ['.quick', '#agendar', 'footer'].forEach((s) => watch.observe($(s)));
+
+  /* Consentimento LGPD: nada é medido nesta demonstração, só a escolha fica guardada */
+  const LGPD = 'pacotes-clinicas:premium:privacidade';
+  const lgpd = $('.lgpd');
+  let decided = true;
+  try { decided = Boolean(localStorage.getItem(LGPD)); } catch { /* modo privado */ }
+  // Aparece depois do início, para não cobrir a busca de horários.
+  const ask = () => { if (!decided && scrollY > innerHeight * 0.6) { lgpd.hidden = false; document.body.classList.add('asking'); removeEventListener('scroll', ask); } };
+  addEventListener('scroll', ask, { passive: true });
+  lgpd.querySelectorAll('button').forEach((b) => (b.onclick = () => { try { localStorage.setItem(LGPD, b.dataset.lgpd); } catch { /* modo privado */ } lgpd.hidden = true; decided = true; document.body.classList.remove('asking'); }));
 
   /* Especialidades */
   const tabs = $('.spec-tabs'), panel = $('.spec-panel');
@@ -100,22 +80,27 @@
   });
   showSpec('Cardiologia');
 
-  /* Corpo clínico: enquanto não há fotos, cada retrato é uma hora do amanhecer */
+  /* Corpo clínico */
+  const cv = $('.cv');
+  cv.onclick = (e) => { if (e.target === cv) cv.close(); };
   TEAM.forEach((p) => {
     const card = make('article', 'person');
-    const canvas = make('canvas'); canvas.setAttribute('aria-hidden', 'true');
-    const button = make('button', '', 'Ver horários'); button.type = 'button';
-    button.setAttribute('aria-label', `Ver horários de ${p.name}`);
-    button.onclick = () => book({ specialty: p.specialty, professionalId: p.id });
-    card.append(canvas, make('h3', '', p.name), make('p', '', p.specialty), make('p', '', p.registry), button);
-    $('#pessoas').append(card);
-    const portrait = () => {
-      const [ctx, w, h] = fit(canvas);
-      sky(ctx, w, h, p.hour, h * 0.68, w * 0.5, w * 0.24);
-      ctx.fillStyle = '#fff'; ctx.font = `${w * 0.17}px Marcellus, serif`; ctx.fillText(p.initials, w * 0.08, w * 0.2);
+    const portrait = make('div', 'portrait');
+    if (p.photo) { const img = new Image(); img.src = p.photo; img.alt = `Retrato de ${p.name}`; img.loading = 'lazy'; portrait.append(img); }
+    else { const mark = make('span', 'mark', p.initials); mark.setAttribute('aria-hidden', 'true'); portrait.append(mark); }
+    portrait.append(make('p', 'bio', p.bio));
+    const go = make('button', 'btn btn-dark', `Agendar com ${p.short} →`); go.type = 'button';
+    go.onclick = () => book({ specialty: p.specialty, professionalId: p.id });
+    const more = make('button', 'back', 'Ver currículo'); more.type = 'button'; more.setAttribute('aria-label', `Ver currículo de ${p.name}`);
+    more.onclick = () => {
+      const name = make('h3', '', p.name); name.id = 'cv-nome';
+      const list = make('ul'); p.cv.forEach((x) => list.append(make('li', '', x)));
+      const close = make('button', 'btn btn-dark', 'Fechar'); close.type = 'button'; close.onclick = () => cv.close();
+      cv.replaceChildren(name, make('p', '', `${p.specialty} · ${p.registry}`), make('p', '', p.bio), list, make('small', '', 'Currículo de exemplo.'), close);
+      cv.showModal();
     };
-    new ResizeObserver(portrait).observe(canvas);
-    document.fonts.ready.then(portrait);
+    card.append(portrait, make('h3', '', p.name), make('p', '', p.specialty), make('p', '', p.registry), go, more);
+    $('#pessoas').append(card);
   });
 
   /* Portal dentro do celular, carregado só ao chegar perto */
@@ -125,20 +110,37 @@
     frame.src = frame.dataset.src; observer.disconnect();
   }, { rootMargin: '500px' }).observe(frame);
 
+  /* Atalhos ao lado do celular: tocam no portal que está dentro dele */
+  document.querySelectorAll('[data-portal]').forEach((b) => (b.onclick = async () => {
+    if (!frame.src) frame.src = frame.dataset.src;
+    let target;
+    for (let i = 0; i < 60 && !target; i += 1) {
+      target = frame.contentDocument?.querySelector(`[data-portal="${b.dataset.portal}"]`);
+      if (!target) await new Promise((r) => setTimeout(r, 100));
+    }
+    if (!target) return;
+    document.querySelectorAll('[data-portal]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    if (target.tagName === 'BUTTON' && target.getAttribute('aria-expanded') !== 'true') target.click();
+    target.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    if (innerWidth < 960) $('.phone').scrollIntoView({ block: 'center' });
+  }));
+
   /* Agendamento em quatro etapas */
   const form = $('#form');
   const pad = (n) => String(n).padStart(2, '0');
   const days = [];
   for (let d = new Date(), i = 1; days.length < 10; i += 1) {
     const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
-    if (x.getDay() % 6) days.push(x);
+    if (x.getDay() % 6 && !['25/12', '1/1'].includes(`${x.getDate()}/${x.getMonth() + 1}`)) days.push(x);
   }
   const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const TIMES = ['07:30', '08:30', '09:30', '10:30', '11:30', '13:30', '14:30', '15:30', '16:30', '17:30'];
   let step = 0;
   let pick = { specialty: '', service: '', professionalId: '', online: false, date: '', time: '' };
 
+  let fromHero = false;
   function book(patch) {
+    fromHero = Boolean(patch.fromHero); delete patch.fromHero;
     pick = { ...pick, service: '', professionalId: '', date: '', time: '', ...patch };
     step = pick.professionalId ? 2 : pick.specialty ? 1 : 0;
     render();
@@ -159,7 +161,14 @@
   const back = () => { const b = make('button', 'back', 'Voltar'); b.type = 'button'; b.onclick = () => go(step - 1); return b; };
   const free = (day, id) => TIMES.filter((_, i) => (day.getDate() * 5 + i * 7 + id.length * 3) % 5 > 1);
 
+  const TITLES = ['Escolha a especialidade', 'Escolha o profissional', 'Escolha a data e o horário', 'Preencha seus dados', 'Pedido enviado'];
+  $('#resumo-busca button').onclick = () => book({ specialty: '', online: false });
   function render() {
+    $('.step-now p').textContent = step < 4 ? `Etapa ${step + 1} de 4: ${TITLES[step]}` : TITLES[4];
+    $('.step-now b').style.width = `${Math.min(4, step + 1) * 25}%`;
+    const pro = TEAM.find((p) => p.id === pick.professionalId);
+    $('#resumo-busca').hidden = !(fromHero && pro && step >= 1 && step < 4);
+    if (pro) $('#resumo-busca span').textContent = `${pick.specialty} · ${pick.online ? 'Por vídeo' : 'No instituto'} · ${pro.name}. Sua busca já preencheu duas etapas.`;
     [...$('.steps').children].forEach((li, i) => { li.className = i === step ? 'on' : i < step ? 'ok' : ''; });
     if (step === 0) {
       form.replaceChildren(title('O que você procura?'), group('options', Object.entries(SPECS).map(([name, [, list]]) => option(name, list.slice(0, 3).join(', '), () => { pick.specialty = name; pick.service = ''; go(1); }))));
@@ -216,6 +225,6 @@
     go(4);
   };
   render();
-  $('#rapido').onsubmit = (e) => { e.preventDefault(); const f = e.target.elements; book({ specialty: f.specialty.value, online: f.mode.value === 'video', professionalId: TEAM.find((p) => p.specialty === f.specialty.value).id }); };
+  $('#rapido').onsubmit = (e) => { e.preventDefault(); const f = e.target.elements; book({ fromHero: true, specialty: f.specialty.value, online: f.mode.value === 'video', professionalId: TEAM.find((p) => p.specialty === f.specialty.value).id }); };
   $('[data-service]').onclick = (e) => { e.preventDefault(); book({ specialty: 'Cardiologia', professionalId: 'otavio', service: 'Check-up executivo', online: false }); };
 })();
