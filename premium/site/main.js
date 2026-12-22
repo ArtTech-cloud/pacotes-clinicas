@@ -4,13 +4,13 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const TEAM = [
-    { id: 'otavio', name: 'Dr. Otávio Lacerda', initials: 'OL', specialty: 'Cardiologia', registry: 'CRM-GO 00001 · RQE 00001', short: 'Dr. Otávio', photo: '',
+    { id: 'otavio', name: 'Dr. Otávio Lacerda', initials: 'OL', specialty: 'Cardiologia', registry: 'CRM-GO 00001 · RQE 00001', short: 'Dr. Otávio', photo: 'img/otavio.jpg',
       bio: 'Acompanha adultos com pressão alta, arritmia e histórico familiar de doença do coração.', cv: ["Residência em Cardiologia", "Título de especialista pela SBC", "Coordena o check-up do instituto"] },
-    { id: 'marina', name: 'Dra. Marina Quintela', initials: 'MQ', specialty: 'Dermatologia', registry: 'CRM-GO 00002 · RQE 00002', short: 'Dra. Marina', photo: '',
+    { id: 'marina', name: 'Dra. Marina Quintela', initials: 'MQ', specialty: 'Dermatologia', registry: 'CRM-GO 00002 · RQE 00002', short: 'Dra. Marina', photo: 'img/marina.jpg',
       bio: 'Cuida da prevenção do câncer de pele e do acompanhamento de pintas com imagem digital.', cv: ["Residência em Dermatologia", "Título de especialista pela SBD", "Aperfeiçoamento em dermatoscopia"] },
-    { id: 'caio', name: 'Dr. Caio Bittencourt', initials: 'CB', specialty: 'Nutrologia', registry: 'CRM-GO 00003 · RQE 00003', short: 'Dr. Caio', photo: '',
+    { id: 'caio', name: 'Dr. Caio Bittencourt', initials: 'CB', specialty: 'Nutrologia', registry: 'CRM-GO 00003 · RQE 00003', short: 'Dr. Caio', photo: 'img/caio.jpg',
       bio: 'Investiga carências nutricionais, obesidade e alterações do metabolismo.', cv: ["Residência em Nutrologia", "Título de especialista pela ABRAN", "Atende em conjunto com a nutrição"] },
-    { id: 'livia', name: 'Lívia Andrade', initials: 'LA', specialty: 'Nutrição', registry: 'CRN 00000', short: 'Lívia', photo: '',
+    { id: 'livia', name: 'Lívia Andrade', initials: 'LA', specialty: 'Nutrição', registry: 'CRN 00000', short: 'Lívia', photo: 'img/livia.jpg',
       bio: 'Monta planos alimentares possíveis, ajustados à rotina e aos exames de cada pessoa.', cv: ["Graduação em Nutrição", "Pós-graduação em nutrição clínica", "Atende no instituto e por vídeo"] },
   ];
   const SPECS = {
@@ -125,7 +125,7 @@
   TEAM.forEach((p) => {
     const card = make('article', 'person');
     const portrait = make('div', 'portrait');
-    if (p.photo) { const img = new Image(); img.src = p.photo; img.alt = `Retrato de ${p.name}`; img.loading = 'lazy'; portrait.append(img); }
+    if (p.photo) { const img = new Image(); img.width = 800; img.height = 1000; img.loading = 'lazy'; img.src = p.photo; img.alt = `Retrato de ${p.name}`; portrait.append(img); }
     else { const mark = make('span', 'mark', p.initials); mark.setAttribute('aria-hidden', 'true'); portrait.append(mark); }
     portrait.append(make('p', 'bio', p.bio));
     const go = make('button', 'btn btn-dark', `Agendar com ${p.short} →`); go.type = 'button';
