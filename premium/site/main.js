@@ -76,9 +76,48 @@
     const b = make('button', '', name);
     b.type = 'button'; b.setAttribute('role', 'tab'); b.onclick = () => showSpec(name);
     tabs.append(b);
-    $('#rapido [name=specialty]').add(new Option(name));
   });
   showSpec('Cardiologia');
+
+  /* Lista de especialidades da busca: teclado completo, como num seletor nativo */
+  const combo = $('.combo'), comboBtn = $('.combo-btn'), listbox = $('#lista-esp'), names = Object.keys(SPECS);
+  let active = 0;
+  const mark = (i) => {
+    active = (i + names.length) % names.length;
+    [...listbox.children].forEach((li, n) => li.classList.toggle('active', n === active));
+    comboBtn.setAttribute('aria-activedescendant', `esp-${active}`);
+  };
+  const openList = (open) => {
+    listbox.hidden = !open; comboBtn.setAttribute('aria-expanded', open);
+    if (open) mark(names.indexOf($('[name=specialty]', combo).value)); else comboBtn.removeAttribute('aria-activedescendant');
+  };
+  const choose = (i) => {
+    $('[name=specialty]', combo).value = names[i]; $('span', comboBtn).textContent = names[i];
+    [...listbox.children].forEach((li, n) => li.setAttribute('aria-selected', n === i));
+    openList(false);
+  };
+  names.forEach((name, i) => {
+    const li = make('li'); li.id = `esp-${i}`; li.setAttribute('role', 'option');
+    li.append(make('strong', '', name), make('span', '', TEAM.find((p) => p.specialty === name).name));
+    li.onpointermove = () => active !== i && mark(i);
+    li.onmousedown = (e) => e.preventDefault();
+    li.onclick = () => choose(i);
+    listbox.append(li);
+  });
+  choose(0);
+  comboBtn.onclick = () => openList(listbox.hidden);
+  comboBtn.onblur = () => openList(false);
+  comboBtn.onkeydown = (e) => {
+    const open = !listbox.hidden;
+    const letter = names.findIndex((n, i) => i !== active && n.toLowerCase().startsWith(e.key.toLowerCase()));
+    if (['ArrowDown', 'ArrowUp'].includes(e.key)) open ? mark(active + (e.key === 'ArrowDown' ? 1 : -1)) : openList(true);
+    else if (open && ['Home', 'End'].includes(e.key)) mark(e.key === 'Home' ? 0 : -1);
+    else if (open && ['Enter', ' '].includes(e.key)) choose(active);
+    else if (open && e.key === 'Escape') openList(false);
+    else if (/^\p{L}$/u.test(e.key) && letter >= 0) { if (!open) openList(true); mark(letter); }
+    else return;
+    e.preventDefault();
+  };
 
   /* Corpo clínico */
   const cv = $('.cv');

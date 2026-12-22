@@ -15,11 +15,13 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
 
   /* Seção atual no menu */
-  const links = $$('#nav a:not(.btn)').filter((a) => a.getAttribute('href').startsWith('#'));
+  // Na ordem da página, com "Agendar consulta" no meio: assim nenhum item fica marcado além da sua seção.
+  const links = $$('#nav a').filter((a) => a.getAttribute('href').startsWith('#') && $(a.hash))
+    .sort((a, b) => ($(a.hash).compareDocumentPosition($(b.hash)) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
   const onScroll = () => {
     $('.top').classList.toggle('stuck', scrollY > 60);
     const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 60;
-    const seen = links.filter((a) => $(a.hash)?.getBoundingClientRect().top < 200);
+    const seen = links.filter((a) => $(a.hash).getBoundingClientRect().top < innerHeight * 0.4);
     const current = end ? links.at(-1) : seen.at(-1);
     links.forEach((a) => (a === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
   };
@@ -29,9 +31,12 @@
   /* Entrada suave dos blocos */
   if (!calm) {
     document.documentElement.classList.add('js');
-    const enter = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); enter.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    const enter = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); enter.unobserve(e.target); } }), { rootMargin: '0px 0px 12% 0px' });
     $$('.reveal').forEach((el) => enter.observe(el));
   }
+
+  /* WhatsApp e Instagram: contatos fictícios nesta demonstração */
+  $$('[data-demo]').forEach((b) => (b.onclick = () => ($('.social-note').textContent = `No site final, este botão abre o ${b.dataset.demo} da clínica.`)));
 
   /* Dúvidas: uma aberta por vez, também em navegadores sem <details name> */
   const faq = $$('details[name=faq]');
@@ -73,7 +78,22 @@
     t.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; show(n); n.focus(); } };
   });
   const f = form.elements;
-  $$('.pick-service').forEach((b) => (b.onclick = () => { reset(); f.service.value = b.dataset.service; $('#agendar').scrollIntoView(); }));
+  /* O seletor do agendamento usa os mesmos atendimentos dos cartões */
+  const catalog = tabs.map((t) => ({ area: t.textContent, list: $$('.pick-service', $(`#p-${t.dataset.area}`)).map((b) => b.dataset.service) }));
+  const pickService = (name) => {
+    const group = catalog.find((g) => g.list.includes(name));
+    if (!group) return;
+    f.service.value = name;
+    $('#areas').replaceChildren(...catalog.map((g) => {
+      const b = button(g.area, () => { pickService(g.list[0]); $('#areas [aria-pressed=true]').focus(); });
+      b.setAttribute('aria-pressed', g === group); return b;
+    }));
+    $('#servicos').replaceChildren(...group.list.map((x) => {
+      const b = button(x, (self) => { f.service.value = x; press($('#servicos'), self); });
+      b.setAttribute('aria-pressed', x === name); return b;
+    }));
+  };
+  $$('.pick-service').forEach((b) => (b.onclick = () => { reset(); pickService(b.dataset.service); $('#agendar').scrollIntoView(); }));
 
   /* Agendamento em duas etapas */
   const chosen = { date: '', time: '' };
@@ -101,13 +121,13 @@
     $('.progress i b').style.width = `${n * 50}%`;
   };
   const describe = () => `${f.service.value}, ${chosen.date.split('-').reverse().slice(0, 2).join('/')} às ${chosen.time}`;
-  function reset() { form.reset(); drawDays(); fail(1, ''); fail(2, ''); step(1); form.hidden = false; $('#feito').hidden = true; }
+  function reset() { form.reset(); pickService(catalog[0].list[0]); drawDays(); fail(1, ''); fail(2, ''); step(1); form.hidden = false; $('#feito').hidden = true; }
 
   $('#continuar').onclick = () => {
     if (!chosen.time) return fail(1, 'Escolha um horário.', $('#horas button'));
     $('.summary span').textContent = describe(); step(2); f.name.focus();
   };
-  $('#voltar').onclick = () => { step(1); f.service.focus(); };
+  $('#voltar').onclick = () => { step(1); $('#servicos [aria-pressed=true]').focus(); };
   form.onsubmit = (event) => {
     event.preventDefault();
     if ($('[data-step="2"]').hidden) return $('#continuar').click();
@@ -125,6 +145,5 @@
   };
   $('#outro').onclick = reset;
   reset();
-  const asked = new URLSearchParams(location.search).get('atendimento');
-  if ([...f.service.options].some((o) => o.value === asked)) f.service.value = asked;
+  pickService(new URLSearchParams(location.search).get('atendimento'));
 })();

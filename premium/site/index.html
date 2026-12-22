@@ -35,14 +35,22 @@
 
   <main id="conteudo">
     <section class="hero" id="inicio">
-      <img class="hero-photo" src="img/recepcao.jpg" width="1376" height="768" alt="" fetchpriority="high">
+      <img class="hero-photo" src="img/recepcao.jpg" width="1376" height="768" alt="Recepção do Instituto Alvor ao amanhecer: balcão de travertino, poltronas claras e uma oliveira junto à parede verde-petróleo" fetchpriority="high">
       <div class="hero-text">
         <h1>A melhor medicina começa cedo.</h1>
         <p>Cardiologia, dermatologia, nutrologia e nutrição em um só prontuário, com uma equipe que conversa entre si.</p>
       </div>
       <form class="quick" id="rapido">
-        <label>Especialidade <select name="specialty"></select></label>
-        <label>Como prefere <select name="mode"><option value="presencial">No instituto</option><option value="video">Por vídeo</option></select></label>
+        <div class="field"><span id="rot-esp">Especialidade</span>
+          <div class="combo">
+            <button type="button" class="combo-btn" id="esp" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="lista-esp" aria-labelledby="rot-esp esp"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <ul id="lista-esp" role="listbox" aria-labelledby="rot-esp" hidden></ul>
+            <input type="hidden" name="specialty">
+          </div>
+        </div>
+        <fieldset class="field"><legend>Como prefere</legend>
+          <div class="seg"><label><input type="radio" name="mode" value="presencial" checked><span>No instituto</span></label><label><input type="radio" name="mode" value="video"><span>Por vídeo</span></label></div>
+        </fieldset>
         <button class="btn btn-sun">Ver horários</button>
       </form>
     </section>
@@ -68,8 +76,8 @@
         <p>Você chega em jejum às 7h e sai às 11h30 com os resultados explicados. Uma pessoa da equipe acompanha você o tempo todo.</p>
       </div>
       <ol class="morning"><li><button type="button" aria-pressed="true" data-detail="A coleta é feita em jejum de 8 horas. Os resultados ficam prontos ainda pela manhã."><time>7h</time><strong>Chegada e coleta</strong><span>Exames de sangue em sala reservada.</span></button></li><li><button type="button" aria-pressed="false" data-detail="Você avisa as restrições no agendamento. O café é servido em sala própria, sem pressa."><time>7h40</time><strong>Café da manhã</strong><span>Preparado conforme as suas restrições.</span></button></li><li><button type="button" aria-pressed="false" data-detail="O cardiologista acompanha o teste na esteira. Traga roupa e tênis confortáveis."><time>8h20</time><strong>Coração</strong><span>Ecocardiograma e teste ergométrico.</span></button></li><li><button type="button" aria-pressed="false" data-detail="A dermatologista examina a pele inteira. A bioimpedância mede massa muscular, gordura e água."><time>9h30</time><strong>Pele e composição corporal</strong><span>Exame dermatológico e bioimpedância.</span></button></li><li><button type="button" aria-pressed="false" data-detail="Os médicos explicam os resultados juntos. O plano fica no seu portal antes de você sair."><time>10h40</time><strong>Conversa final</strong><span>Resultados, prioridades e plano para o ano.</span></button></li></ol>
-      <p class="morning-detail" aria-live="polite">A coleta é feita em jejum de 8 horas. Os resultados ficam prontos ainda pela manhã.</p>
-      <a class="btn btn-sun" href="#agendar" data-service="Check-up executivo">Reservar uma manhã</a>
+      <div class="morning-foot"><p class="morning-detail" aria-live="polite">A coleta é feita em jejum de 8 horas. Os resultados ficam prontos ainda pela manhã.</p>
+      <a class="btn btn-sun" href="#agendar" data-service="Check-up executivo">Reservar uma manhã</a></div>
     </section>
 
     <section class="team" id="equipe">
